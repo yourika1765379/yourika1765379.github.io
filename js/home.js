@@ -8,6 +8,61 @@ document.addEventListener("pointerdown", () => {
   document.body.classList.remove("keyboard-navigation");
 });
 
+function setupTimeBasedHeroImage() {
+  const heroImage = document.querySelector(".hero-image");
+  if (!heroImage) return;
+
+  let schedule = [];
+  try {
+    schedule = JSON.parse(heroImage.dataset.imageSchedule || "[]");
+  } catch (error) {
+    console.error("data-image-schedule のJSONが正しくありません。", error);
+  }
+
+  schedule = schedule
+    .filter((item) =>
+      item &&
+      Number.isInteger(item.start) &&
+      item.start >= 0 &&
+      item.start < 24 &&
+      typeof item.image === "string" &&
+      item.image.trim()
+    )
+    .sort((a, b) => a.start - b.start);
+
+  if (schedule.length === 0) {
+    console.error("時間帯別のホーム画像が設定されていません。");
+    return;
+  }
+
+  const updateHeroImage = () => {
+    const hour = new Date().getHours();
+    let current = null;
+    schedule.forEach((item) => {
+      if (hour >= item.start) current = item;
+    });
+    if (current) {
+      heroImage.style.backgroundImage = `url("${current.image}")`;
+
+      const trigger = heroImage.querySelector(".hero-secret-trigger");
+      if (trigger && current.trigger) {
+        trigger.style.left = `${current.trigger.left}%`;
+        trigger.style.top = `${current.trigger.top}%`;
+        trigger.style.width = `${current.trigger.width}%`;
+        trigger.style.height = `${current.trigger.height}%`;
+      }
+    }
+  };
+
+  updateHeroImage();
+  window.setInterval(updateHeroImage, 60 * 1000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) updateHeroImage();
+  });
+}
+
+setupTimeBasedHeroImage();
+
 const heroQuotes = [
   {
     text: "きっと、今日の広い朝は、あれのためにある。",
@@ -24,6 +79,10 @@ const heroQuotes = [
   {
     text: "光を織り交ぜた金糸の髪は、彼の歩みに合わせ、\nふわり、ゆらりと揺れる。",
     source: "青い空は貴方"
+  },
+  {
+    text: "宵闇を駆ける彼は、誰よりも速いだろう。",
+    source: "黒い夜の君"
   }
 ];
 const heroQuote = heroQuotes[Math.floor(Math.random() * heroQuotes.length)];
