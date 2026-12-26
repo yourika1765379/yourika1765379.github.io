@@ -141,8 +141,8 @@ details.library-menu {
 .submenu {
   position: absolute;
   z-index: 10;
-  width: 220px;
-  max-width: 80vw;
+  left: 0;
+  width: 100%;
 }
 
 .submenu a {
@@ -181,21 +181,24 @@ main {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 1;
-  background: url("../image/home-B.jpg") center/cover no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
 .hero-secret-trigger {
   position: absolute;
-  top: 20.4%;
-  left: 64.2%;
-  width: clamp(24px, 4%, 44px);
-  height: clamp(24px, 8%, 44px);
+  top: 16.4%;
+  left: 62.2%;
+  width: 4%;
+  height: 8%;
   padding: 0;
-  transform: translate(-50%, -50%);
   border: 0;
   outline: none;
   background: transparent;
   cursor: default;
+  /* アウトライン確認 */
+  /* outline: 2px solid rgba(0, 0, 255, 0.9); */
 }
 
 body.keyboard-navigation .hero-secret-trigger:focus,
@@ -556,6 +559,9 @@ body.modal-open {
 
 /* スマホ */
 @media (max-width: 600px) {
+  .submenu {
+    width: 200%;
+  }
 }
 
 .profile-text {

@@ -31,7 +31,31 @@
 
   <main>
     <div class="hero">
-      <div class="hero-image">
+      <div
+        class="hero-image"
+        data-image-schedule='[
+          {
+            "start": 0,
+            "image": "image/home-B.jpg",
+            "trigger": {
+              "left": 62.2,
+              "top": 16.4,
+              "width": 4,
+              "height": 8
+            }
+          },
+          {
+            "start": 12,
+            "image": "image/home-A.jpg",
+            "trigger": {
+              "left": 30.3,
+              "top": 31.9,
+              "width": 3,
+              "height": 10
+            }
+          }
+        ]'
+      >
         <button class="hero-secret-trigger" type="button" tabindex="-1" aria-label="隠しメッセージを開く"></button>
       </div>
       <blockquote class="hero-quote" hidden>

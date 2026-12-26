@@ -126,7 +126,7 @@
 .book-info .book-title,
 .book-info .book-subtitle {
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 15px;
   line-height: 1.4;
 }
 
@@ -137,7 +137,12 @@
 .book-title-r18 {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5em;
+  width: fit-content;
+  margin-inline: auto;
+  text-align: center;
+  white-space: normal;
 }
 
 .book-title-r18 img {
@@ -455,10 +460,6 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 30px 25px;
     padding: 0 15px 20px;
-  }
-
-  .book-title {
-    font-size: 0.85rem;
   }
 
   .book-layout {
